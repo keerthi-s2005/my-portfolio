@@ -1,0 +1,187 @@
+/* ============================================================
+   Certifications.css  –  Soft Purple Refined Credentials
+   ============================================================ */
+.certifications {
+  position: relative;
+  background-color: var(--bg-primary);
+}
+
+.certifications__metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.certifications__metric-card {
+  padding: 16px 18px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.certifications__metric-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--bg-lavender);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.certifications__metric-val {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary-purple);
+  line-height: 1.1;
+  display: block;
+}
+
+.certifications__metric-lbl {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.certifications__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.certifications__search {
+  max-width: 320px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.certifications__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.cert-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  position: relative;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.cert-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--bg-lavender-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.cert-card__accent {
+  height: 3px;
+  background: var(--gradient-primary);
+}
+
+.cert-card__body {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cert-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.cert-card__icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--bg-lavender);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cert-card__title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.cert-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.cert-card__issuer {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--deep-purple);
+}
+
+.cert-card__period {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--text-subtle);
+}
+
+.cert-card__description {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.cert-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.cert-card__authority {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary-purple);
+}
+
+@media (max-width: 900px) {
+  .certifications__metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .certifications__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .certifications__controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .certifications__search {
+    max-width: 100%;
+  }
+}

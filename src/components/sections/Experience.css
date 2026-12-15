@@ -1,0 +1,166 @@
+/* ============================================================
+   Experience.css  –  Soft Purple Refined Timeline
+   ============================================================ */
+.experience {
+  position: relative;
+  background-color: var(--bg-primary);
+}
+
+.experience__timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+.experience__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--border);
+  transform: translateX(-50%);
+}
+
+.experience__item {
+  position: relative;
+  margin-bottom: 40px;
+  width: 50%;
+}
+
+.experience__item--left {
+  left: 0;
+  padding-right: 40px;
+}
+
+.experience__item--right {
+  left: 50%;
+  padding-left: 40px;
+}
+
+.experience__dot {
+  position: absolute;
+  top: 24px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  z-index: 2;
+  transition: transform var(--transition-fast);
+}
+
+.experience__item--left .experience__dot {
+  right: -7px;
+}
+
+.experience__item--right .experience__dot {
+  left: -7px;
+}
+
+.experience__card {
+  padding: 26px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.experience__card:hover {
+  border-color: var(--bg-lavender-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.experience__card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.experience__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.experience__domain-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary-purple);
+  background: var(--bg-lavender);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+}
+
+.experience__role {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.experience__company {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--deep-purple);
+  margin-bottom: 16px;
+}
+
+.experience__contributions {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.experience__contribution {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.experience__bullet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-lavender);
+  color: var(--primary-purple);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.experience__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .experience__line {
+    left: 20px;
+  }
+  .experience__item {
+    width: 100%;
+    left: 0 !important;
+    padding-left: 48px !important;
+    padding-right: 0 !important;
+  }
+  .experience__dot {
+    left: 13px !important;
+    right: auto !important;
+  }
+}
