@@ -1,84 +1,52 @@
-import { motion } from 'framer-motion';
 import { FiCalendar, FiCheck } from 'react-icons/fi';
 import { experience } from '../../data/index.js';
+import { useReveal } from '../../hooks/useReveal.js';
 import './Experience.css';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
-
 export default function Experience() {
+  const headerRef = useReveal();
+  const listRef = useReveal(80);
+
   return (
-    <section id="experience" className="experience section">
+    <section id="experience" className="experience section section-alt">
       <div className="container">
-        {/* Section Header */}
-        <motion.div
-          className="section-header"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          variants={fadeUp}
-        >
-          <div className="section-eyebrow">Practical Experience</div>
+        <div ref={headerRef} className="section-header reveal">
+          <div className="section-eyebrow">Experience</div>
           <h2 className="section-title">
-            Professional <span className="gradient-text">Journey</span>
+            Internship <span className="accent-text">Experience</span>
           </h2>
           <p className="section-subtitle">
-            Hands-on internship experience developing responsive web applications and experimenting with IoT automation systems.
+            Practical industry exposure across full-stack web development and IoT prototyping.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="experience__timeline">
-          {/* Timeline center line */}
-          <div className="experience__line" />
+        <div ref={listRef} className="experience__timeline reveal">
+          <div className="experience__line" aria-hidden="true" />
 
-          {experience.map((exp, i) => (
-            <motion.div
-              key={exp.id}
-              className={`experience__item ${i % 2 === 0 ? 'experience__item--left' : 'experience__item--right'}`}
-              initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.65, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {/* Dot on line */}
-              <div
-                className="experience__dot"
-                style={{
-                  background: exp.color || 'var(--primary-purple)',
-                  boxShadow: '0 0 0 4px var(--bg-lavender)',
-                }}
-              />
+          {experience.map((exp) => (
+            <article key={exp.id} className="experience__item">
+              <div className="experience__dot" aria-hidden="true" />
 
-              {/* Card */}
-              <motion.div
-                className="experience__card card"
-                whileHover={{ y: -4 }}
-              >
+              <div className="experience__card card">
                 <div className="experience__card-header">
+                  <div>
+                    <p className="experience__company">{exp.company}</p>
+                    <h3 className="experience__role">{exp.role}</h3>
+                  </div>
+
                   <div className="experience__meta">
                     <span className="badge badge-purple">
-                      <FiCalendar size={12} /> {exp.period}
+                      <FiCalendar size={12} aria-hidden="true" />
+                      <span>{exp.period}</span>
                     </span>
                     <span className="badge badge-lavender">{exp.type}</span>
                   </div>
-                  <div className="experience__domain-badge">
-                    {exp.domain}
-                  </div>
                 </div>
-
-                <h3 className="experience__role">{exp.role}</h3>
-                <p className="experience__company">{exp.company}</p>
 
                 <ul className="experience__contributions">
                   {exp.contributions.map((c, ci) => (
                     <li key={ci} className="experience__contribution">
-                      <span className="experience__bullet">
+                      <span className="experience__bullet" aria-hidden="true">
                         <FiCheck size={12} />
                       </span>
                       <span>{c}</span>
@@ -86,15 +54,21 @@ export default function Experience() {
                   ))}
                 </ul>
 
-                <div className="experience__tags">
+                {exp.outcome && (
+                  <p className="experience__outcome">
+                    <strong>Outcome:</strong> {exp.outcome}
+                  </p>
+                )}
+
+                <div className="experience__tags" aria-label="Technologies used">
                   {exp.tags.map((tag) => (
                     <span key={tag} className="tech-tag">
                       {tag}
                     </span>
                   ))}
                 </div>
-              </motion.div>
-            </motion.div>
+              </div>
+            </article>
           ))}
         </div>
       </div>

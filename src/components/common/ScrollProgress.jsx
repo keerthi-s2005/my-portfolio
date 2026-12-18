@@ -1,26 +1,35 @@
-import { useEffect } from 'react';
-import { motion, useSpring } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 
 export default function ScrollProgress() {
-  const progress = useSpring(0, { stiffness: 300, damping: 40 });
+  const barRef = useRef(null);
 
   useEffect(() => {
+    let rafId = null;
+
     const update = () => {
+      rafId = null;
+      const el = barRef.current;
+      if (!el) return;
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? scrollTop / docHeight : 0;
-      progress.set(pct);
+      const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      el.style.transform = `scaleX(${pct})`;
     };
 
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-    return () => window.removeEventListener('scroll', update);
-  }, [progress]);
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
 
-  return (
-    <motion.div
-      className="scroll-progress"
-      style={{ scaleX: progress }}
-    />
-  );
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return <div ref={barRef} className="scroll-progress" aria-hidden="true" />;
 }

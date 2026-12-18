@@ -1,183 +1,221 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi';
-import { personalInfo } from '../../data/index.js';
+import { NAV_LINKS, personalInfo } from '../../data/index.js';
 import './Navbar.css';
-
-const NAV_LINKS = [
-  { id: 'hero', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'education', label: 'Education' },
-  { id: 'certifications', label: 'Certifications' },
-  { id: 'contact', label: 'Contact' },
-];
 
 export default function Navbar() {
   const [active, setActive] = useState('hero');
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const isManualScroll = useRef(false);
-  const rafId = useRef(null);
-  const manualTimer = useRef(null);
+  const hamburgerRef = useRef(null);
+  const mobileMenuRef = useRef(null);
 
-  // High-performance rAF-based scroll-spy
-  const runScrollSpy = useCallback(() => {
-    if (isManualScroll.current) return;
-    const scrollY = window.scrollY;
-    setScrolled(scrollY > 20);
-
-    const OFFSET = 140;
-    let current = 'hero';
-
-    for (const link of NAV_LINKS) {
-      const el = document.getElementById(link.id);
-      if (!el) continue;
-      const top = el.getBoundingClientRect().top + scrollY;
-      if (scrollY + OFFSET >= top) current = link.id;
-    }
-    setActive(current);
+  useEffect(() => {
+    let rafId = null;
+    const checkScroll = () => {
+      rafId = null;
+      const isScrolled = window.scrollY > 10;
+      setScrolled((prev) => (prev === isScrolled ? prev : isScrolled));
+    };
+    const onScroll = () => {
+      if (rafId === null) rafId = requestAnimationFrame(checkScroll);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    checkScroll();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
-    const onScroll = () => {
-      if (rafId.current) cancelAnimationFrame(rafId.current);
-      rafId.current = requestAnimationFrame(runScrollSpy);
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const visibleRatios = new Map();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          visibleRatios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        }
+        let bestId = null;
+        let bestRatio = 0;
+        for (const link of NAV_LINKS) {
+          const r = visibleRatios.get(link.id) || 0;
+          if (r > bestRatio) {
+            bestRatio = r;
+            bestId = link.id;
+          }
+        }
+        if (bestId) {
+          setActive(bestId);
+        }
+      },
+      {
+        rootMargin: '-20% 0px -45% 0px',
+        threshold: [0, 0.15, 0.35, 0.6],
+      }
+    );
+
+    for (const link of NAV_LINKS) {
+      const el = document.getElementById(link.id);
+      if (el) observer.observe(el);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        hamburgerRef.current?.focus();
+      }
+    };
+    const onResize = () => {
+      if (window.innerWidth > 1080) {
+        setMobileOpen(false);
+      }
+    };
+    const onClickOutside = (e) => {
+      if (
+        mobileMenuRef.current &&
+        !mobileMenuRef.current.contains(e.target) &&
+        !hamburgerRef.current?.contains(e.target)
+      ) {
+        setMobileOpen(false);
+      }
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    runScrollSpy();
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+    document.addEventListener('mousedown', onClickOutside);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (rafId.current) cancelAnimationFrame(rafId.current);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('mousedown', onClickOutside);
     };
-  }, [runScrollSpy]);
+  }, [mobileOpen]);
 
-  const handleNavClick = (id) => {
+  const handleNavClick = useCallback((e, id) => {
+    e.preventDefault();
     setActive(id);
     setMobileOpen(false);
-    isManualScroll.current = true;
 
     const el = document.getElementById(id);
     if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top, behavior: 'smooth' });
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
     }
-
-    clearTimeout(manualTimer.current);
-    manualTimer.current = setTimeout(() => {
-      isManualScroll.current = false;
-    }, 900);
-  };
+  }, []);
 
   return (
-    <motion.header
-      className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="navbar__inner container">
-        {/* KS. Brand mark */}
-        <button
+        {/* KS logo + Keerthiga Sri S branding */}
+        <a
+          href="#hero"
           className="navbar__brand"
-          onClick={() => handleNavClick('hero')}
-          aria-label="KEERTHIGA SRI S - Home"
+          onClick={(e) => handleNavClick(e, 'hero')}
+          aria-label="Keerthiga Sri S - Back to top"
         >
-          <span className="navbar__brand-badge">KS.</span>
-          <span className="navbar__brand-text">
-            <span className="navbar__brand-name">{personalInfo.name}</span>
-            <span className="navbar__brand-role">PORTFOLIO</span>
+          <span className="navbar__brand-badge" aria-hidden="true">
+            <img src="/favicon.svg" alt="" width="36" height="36" />
           </span>
-        </button>
+          <span className="navbar__brand-name">{personalInfo.name}</span>
+        </a>
 
-        {/* Desktop Links */}
+        {/* Clean Horizontal Navigation with Purple Active Underline */}
         <nav className="navbar__nav" aria-label="Primary navigation">
-          <div className="navbar__links">
-            {NAV_LINKS.map((link) => (
-              <button
-                key={link.id}
-                className={`navbar__link ${active === link.id ? 'navbar__link--active' : ''}`}
-                onClick={() => handleNavClick(link.id)}
-                aria-current={active === link.id ? 'page' : undefined}
-              >
-                {active === link.id && (
-                  <motion.span
-                    className="navbar__pill"
-                    layoutId="activeNavTab"
-                    transition={{ type: 'spring', stiffness: 500, damping: 38 }}
-                  />
-                )}
-                <span className="navbar__link-label">{link.label}</span>
-              </button>
-            ))}
-          </div>
+          <ul className="navbar__links">
+            {NAV_LINKS.map((link) => {
+              const isActive = active === link.id;
+              return (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    className={`navbar__link ${isActive ? 'navbar__link--active' : ''}`}
+                    onClick={(e) => handleNavClick(e, link.id)}
+                    aria-current={isActive ? 'location' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
 
-        {/* Prominent "Let's Connect" Action */}
+        {/* Actions */}
         <div className="navbar__actions">
-          <button
-            onClick={() => handleNavClick('contact')}
+          <a
+            href="#contact"
+            onClick={(e) => handleNavClick(e, 'contact')}
             className="btn btn-primary navbar__connect-btn"
           >
-            <span>Let's Connect</span>
-            <FiArrowUpRight size={15} />
-          </button>
+            <span>Let&apos;s Connect</span>
+            <FiArrowUpRight size={15} aria-hidden="true" />
+          </a>
 
           <button
+            ref={hamburgerRef}
+            type="button"
             className="navbar__hamburger"
             onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle mobile menu"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
           >
-            {mobileOpen ? <FiX size={22} /> : <FiMenu size={22} />}
+            {mobileOpen ? <FiX size={20} aria-hidden="true" /> : <FiMenu size={20} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            className="navbar__mobile"
-            initial={{ opacity: 0, y: -16, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            transition={{ duration: 0.2 }}
+      {/* Mobile Navigation Drawer */}
+      <div
+        id="mobile-nav-menu"
+        ref={mobileMenuRef}
+        className={`navbar__mobile ${mobileOpen ? 'navbar__mobile--open' : ''}`}
+        aria-hidden={!mobileOpen}
+      >
+        <nav aria-label="Mobile navigation">
+          <ul className="navbar__mobile-list">
+            {NAV_LINKS.map((link) => {
+              const isActive = active === link.id;
+              return (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    className={`navbar__mobile-link ${isActive ? 'active' : ''}`}
+                    onClick={(e) => handleNavClick(e, link.id)}
+                    aria-current={isActive ? 'location' : undefined}
+                    tabIndex={mobileOpen ? 0 : -1}
+                  >
+                    <span>{link.label}</span>
+                    {isActive && <span className="navbar__mobile-dot" aria-hidden="true" />}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="navbar__mobile-divider" />
+
+        <div className="navbar__mobile-actions">
+          <a
+            href="#contact"
+            onClick={(e) => handleNavClick(e, 'contact')}
+            className="btn btn-primary"
+            style={{ width: '100%', justifyContent: 'center' }}
+            tabIndex={mobileOpen ? 0 : -1}
           >
-            <div className="navbar__mobile-list">
-              {NAV_LINKS.map((link, i) => (
-                <motion.button
-                  key={link.id}
-                  className={`navbar__mobile-link ${active === link.id ? 'active' : ''}`}
-                  onClick={() => handleNavClick(link.id)}
-                  initial={{ opacity: 0, x: -14 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.035 }}
-                >
-                  <span>{link.label}</span>
-                  {active === link.id && <span className="navbar__mobile-dot" />}
-                </motion.button>
-              ))}
-            </div>
-
-            <div className="navbar__mobile-divider" />
-
-            <div className="navbar__mobile-actions">
-              <button
-                onClick={() => handleNavClick('contact')}
-                className="btn btn-primary"
-                style={{ width: '100%', justifyContent: 'center' }}
-              >
-                <span>Let's Connect</span>
-                <FiArrowUpRight size={16} />
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+            <span>Let&apos;s Connect</span>
+            <FiArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </header>
   );
 }

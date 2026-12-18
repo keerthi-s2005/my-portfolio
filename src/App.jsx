@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
-import CursorFollower from './components/common/CursorFollower.jsx';
+import { useState, lazy, Suspense } from 'react';
 import ScrollProgress from './components/common/ScrollProgress.jsx';
+import BackToTop from './components/common/BackToTop.jsx';
 import Navbar from './components/common/Navbar.jsx';
 import Hero from './components/sections/Hero.jsx';
 import About from './components/sections/About.jsx';
@@ -12,27 +12,23 @@ import Certifications from './components/sections/Certifications.jsx';
 import Contact from './components/sections/Contact.jsx';
 import Footer from './components/sections/Footer.jsx';
 
+const ResumeModal = lazy(() => import('./components/common/ResumeModal.jsx'));
+
 export default function App() {
-  // Hide default cursor when custom cursor is active
-  useEffect(() => {
-    document.body.style.cursor = 'none';
-    return () => {
-      document.body.style.cursor = 'auto';
-    };
-  }, []);
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
     <>
-      {/* Global UI overlays */}
-      <CursorFollower />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
       <ScrollProgress />
 
-      {/* Navigation */}
       <Navbar />
 
-      {/* Page Sections (Aligned with Navigation Order) */}
       <main id="main-content">
-        <Hero />
+        <Hero onOpenResume={() => setResumeOpen(true)} />
         <About />
         <Skills />
         <Projects />
@@ -42,8 +38,15 @@ export default function App() {
         <Contact />
       </main>
 
-      {/* Footer */}
       <Footer />
+
+      <BackToTop />
+
+      {resumeOpen && (
+        <Suspense fallback={null}>
+          <ResumeModal onClose={() => setResumeOpen(false)} />
+        </Suspense>
+      )}
     </>
   );
 }

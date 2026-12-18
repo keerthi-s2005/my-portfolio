@@ -1,290 +1,132 @@
-import { motion } from 'framer-motion';
-import {
-  FiGithub,
-  FiLinkedin,
-  FiMail,
-  FiMapPin,
-  FiArrowRight,
-  FiDownload,
-  FiCode,
-  FiPhone,
-} from 'react-icons/fi';
-import { LuGraduationCap } from 'react-icons/lu';
-import {
-  SiPython,
-  SiReact,
-  SiJavascript,
-  SiFlask,
-  SiMysql,
-  SiPandas,
-} from 'react-icons/si';
+import { FiGithub, FiLinkedin, FiMail, FiArrowRight, FiDownload, FiEye } from 'react-icons/fi';
 import { personalInfo } from '../../data/index.js';
+import { scrollToContactForm } from '../../utils/contactScroll.js';
+import TechIcon from '../common/TechIcon.jsx';
 import './Hero.css';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
-
-export default function Hero() {
+export default function Hero({ onOpenResume }) {
   const scrollToProjects = () => {
     const el = document.getElementById('projects');
     if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  };
-
-  const scrollToContact = () => {
-    const el = document.getElementById('contact');
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top, behavior: 'smooth' });
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
     }
   };
 
   return (
-    <section id="hero" className="hero section">
-      {/* Soft lavender ambient shapes */}
-      <div className="hero__ambient hero__ambient--top-right" />
-      <div className="hero__ambient hero__ambient--bottom-left" />
-
+    <section id="hero" className="hero">
       <div className="container hero__container">
-        {/* Left Column: Greeting, Name, Summary, Actions */}
+        {/* Left Side */}
         <div className="hero__content">
-          {/* Availability Badge */}
-          <motion.div
-            className="hero__badge"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.05}
-          >
-            <span className="availability-dot" />
+          <div className="hero__badge">
+            <span className="availability-dot" aria-hidden="true" />
             <span className="hero__badge-text">{personalInfo.availability}</span>
-          </motion.div>
+          </div>
 
-          {/* Heading with Soft Purple Accent */}
-          <motion.div
-            className="hero__title-wrap"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.15}
-          >
-            <span className="hero__greeting">Hello, I'm</span>
-            <h1 className="hero__name">
-              <span className="gradient-text">{personalInfo.name}</span>
-            </h1>
-          </motion.div>
+          <p className="hero__greeting">Hello, I&apos;m</p>
+          <h1 className="hero__name">{personalInfo.name}</h1>
+          <p className="hero__role">{personalInfo.role}</p>
 
-          {/* Primary Role & Subroles */}
-          <motion.div
-            className="hero__role-bar"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.25}
-          >
-            <span className="hero__role-lead">Full-Stack Web Developer</span>
-            <span className="hero__role-dot">·</span>
-            <span className="hero__role-sub">Python & Data Analytics</span>
-            <span className="hero__role-dot">·</span>
-            <span className="hero__role-sub">MCA Student</span>
-          </motion.div>
+          <p className="hero__summary">{personalInfo.heroDescription}</p>
 
-          {/* Short Professional Summary */}
-          <motion.p
-            className="hero__summary"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.35}
-          >
-            MCA student at <strong>Periyar University</strong> with a strong foundation in full-stack web
-            development, Python, MySQL, Flask, and data analytics. Building clean, user-friendly
-            applications and intelligent data systems.
-          </motion.p>
+          {/* Technology Badges */}
+          <div className="hero__tech-pills" aria-label="Core technologies">
+            {personalInfo.heroTechBadges.map((tech) => (
+              <span key={tech.name} className="tech-tag">
+                <TechIcon name={tech.iconKey} size={14} />
+                <span>{tech.name}</span>
+              </span>
+            ))}
+          </div>
 
-          {/* Tech Quick-Pills */}
-          <motion.div
-            className="hero__tech-pills"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.42}
-          >
-            <span className="tech-tag">
-              <SiPython size={13} style={{ color: '#7C3AED' }} /> Python
-            </span>
-            <span className="tech-tag">
-              <SiReact size={13} style={{ color: '#7C3AED' }} /> React.js
-            </span>
-            <span className="tech-tag">
-              <SiFlask size={13} style={{ color: '#4C1D95' }} /> Flask
-            </span>
-            <span className="tech-tag">
-              <SiMysql size={13} style={{ color: '#7C3AED' }} /> MySQL
-            </span>
-            <span className="tech-tag">
-              <SiPandas size={13} style={{ color: '#4C1D95' }} /> Pandas
-            </span>
-            <span className="tech-tag">
-              <SiJavascript size={13} style={{ color: '#7C3AED' }} /> JavaScript
-            </span>
-          </motion.div>
-
-          {/* CTA Buttons */}
-          <motion.div
-            className="hero__actions"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.5}
-          >
-            <button className="btn btn-primary" onClick={scrollToProjects}>
-              <span>View My Projects</span>
-              <FiArrowRight size={16} />
-            </button>
-            <button className="btn btn-secondary" onClick={scrollToContact}>
-              <span>Contact Me</span>
-            </button>
-            <a
-              href={personalInfo.resumeUrl}
-              download="Keerthiga_Resume.pdf"
-              className="btn btn-outline-purple"
-              aria-label="Download Resume PDF"
+          {/* Primary Actions */}
+          <div className="hero__actions">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={scrollToProjects}
             >
-              <FiDownload size={15} />
-              <span>Resume</span>
+              <span>View My Work</span>
+              <FiArrowRight size={16} aria-hidden="true" />
+            </button>
+
+            <div className="hero__resume-group">
+              <a
+                href={personalInfo.resumeUrl}
+                download="Keerthiga_Resume.pdf"
+                className="btn btn-outline-purple hero__resume-download"
+                aria-label="Download Resume PDF"
+              >
+                <FiDownload size={15} aria-hidden="true" />
+                <span>Download Resume</span>
+              </a>
+              <button
+                type="button"
+                className="hero__resume-preview-btn"
+                onClick={onOpenResume}
+                aria-label="Preview Resume"
+                title="Preview Resume"
+              >
+                <FiEye size={16} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          {/* Social Links */}
+          <div className="hero__socials" aria-label="Social links">
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero__social-btn"
+              aria-label="GitHub Profile"
+              title="GitHub"
+            >
+              <FiGithub size={18} aria-hidden="true" />
             </a>
-          </motion.div>
-
-          {/* Socials & Location */}
-          <motion.div
-            className="hero__meta"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0.58}
-          >
-            <div className="hero__socials">
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noreferrer"
-                className="hero__social-btn"
-                aria-label="GitHub Profile"
-              >
-                <FiGithub size={17} />
-              </a>
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="hero__social-btn"
-                aria-label="LinkedIn Profile"
-              >
-                <FiLinkedin size={17} />
-              </a>
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="hero__social-btn"
-                aria-label="Send Email"
-              >
-                <FiMail size={17} />
-              </a>
-              <a
-                href={`tel:${personalInfo.phone}`}
-                className="hero__social-btn"
-                aria-label="Call Phone"
-              >
-                <FiPhone size={17} />
-              </a>
-            </div>
-
-            <div className="hero__meta-divider" />
-
-            <div className="hero__location">
-              <FiMapPin size={14} style={{ color: 'var(--primary-purple)' }} />
-              <span>{personalInfo.location}</span>
-            </div>
-          </motion.div>
+            <a
+              href={personalInfo.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero__social-btn"
+              aria-label="LinkedIn Profile"
+              title="LinkedIn"
+            >
+              <FiLinkedin size={18} aria-hidden="true" />
+            </a>
+            <button
+              type="button"
+              onClick={scrollToContactForm}
+              className="hero__social-btn"
+              aria-label="Go to contact form"
+              title="Contact Form"
+            >
+              <FiMail size={18} aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
-        {/* Right Column: Portrait in Elegant Rounded Frame & Information Cards */}
-        <motion.div
-          className="hero__visual"
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {/* Portrait Card */}
-          <div className="hero__portrait-wrapper">
-            <div className="hero__portrait-card">
-              <img
-                src="/images/keerthiga-profile.jpg"
-                alt="KEERTHIGA SRI S - Full-Stack Web Developer"
-                className="hero__portrait-img"
-                loading="eager"
-              />
-              <div className="hero__portrait-overlay" />
-            </div>
-
-            {/* Soft Ambient Shadow Frame */}
-            <div className="hero__portrait-glow" />
-
-            {/* Floating Info Badge 1: MCA Student */}
-            <motion.div
-              className="hero__floating-card hero__floating-card--top"
-              animate={{ y: [-4, 4, -4] }}
-              transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <div className="hero__floating-icon">
-                <LuGraduationCap size={16} />
-              </div>
-              <div className="hero__floating-text">
-                <span className="hero__floating-title">MCA Student</span>
-                <span className="hero__floating-sub">Periyar University (2025–2027)</span>
-              </div>
-            </motion.div>
-
-            {/* Floating Info Badge 2: Professional Highlight */}
-            <motion.div
-              className="hero__floating-card hero__floating-card--bottom"
-              animate={{ y: [4, -4, 4] }}
-              transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <div className="hero__floating-icon hero__floating-icon--purple">
-                <FiCode size={15} />
-              </div>
-              <div className="hero__floating-text">
-                <span className="hero__floating-title">B.Sc. CS Graduate</span>
-                <span className="hero__floating-sub">Distinction: 80.05%</span>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Highlights Row Below Portrait */}
-          <div className="hero__stats-row">
-            <div className="hero__stat-card card">
-              <span className="hero__stat-number">3</span>
-              <span className="hero__stat-label">Projects Built</span>
-            </div>
-            <div className="hero__stat-card card">
-              <span className="hero__stat-number">2</span>
-              <span className="hero__stat-label">Internships</span>
-            </div>
-            <div className="hero__stat-card card">
-              <span className="hero__stat-number">80.05%</span>
-              <span className="hero__stat-label">B.Sc. Score</span>
+        {/* Right Side: Soft Rounded Rectangular Portrait with Offset Pastel Frame */}
+        <div className="hero__visual">
+          <div className="hero__portrait-stage">
+            <div className="hero__portrait-frame">
+              <picture>
+                <source srcSet="/images/keerthiga-profile.avif" type="image/avif" />
+                <source srcSet="/images/keerthiga-profile.webp" type="image/webp" />
+                <img
+                  src="/images/keerthiga-profile-640.jpg"
+                  alt="Keerthiga Sri S, Full-Stack Developer"
+                  className="hero__portrait-img"
+                  width="365"
+                  height="456"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </picture>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,27 +1,17 @@
-import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiMail, FiPhone } from 'react-icons/fi';
-import { personalInfo } from '../../data/index.js';
+import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { NAV_LINKS, personalInfo } from '../../data/index.js';
+import { scrollToContactForm } from '../../utils/contactScroll.js';
 import './Contact.css';
-
-const NAV_LINKS = [
-  { id: 'hero', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'education', label: 'Education' },
-  { id: 'certifications', label: 'Certifications' },
-  { id: 'contact', label: 'Contact' },
-];
 
 const currentYear = new Date().getFullYear();
 
 export default function Footer() {
-  const scrollTo = (id) => {
+  const scrollTo = (e, id) => {
+    e.preventDefault();
     const el = document.getElementById(id);
     if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top, behavior: 'smooth' });
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
     }
   };
 
@@ -29,48 +19,59 @@ export default function Footer() {
     <footer className="footer" role="contentinfo">
       <div className="container">
         <div className="footer__inner">
-          {/* Brand */}
-          <div className="footer__brand-wrap">
-            <div className="footer__brand" onClick={() => scrollTo('hero')}>
-              <span className="footer__brand-badge">KS.</span>
-              <div>
-                <div className="footer__brand-name">{personalInfo.name}</div>
-                <div className="footer__tagline">
-                  {personalInfo.role} · {personalInfo.subRoles.join(' · ')}
-                </div>
+          <a href="#hero" className="footer__brand" onClick={(e) => scrollTo(e, 'hero')}>
+            <span className="footer__brand-badge" aria-hidden="true">
+              {personalInfo.initials}
+            </span>
+            <div>
+              <div className="footer__brand-name">{personalInfo.name}</div>
+              <div className="footer__tagline">
+                {personalInfo.role} · {personalInfo.subRoles.join(' · ')}
               </div>
             </div>
-          </div>
+          </a>
 
-          {/* Social Icons */}
-          <div className="footer__socials">
-            {[
-              { href: personalInfo.github, icon: <FiGithub size={17} />, label: 'GitHub' },
-              { href: personalInfo.linkedin, icon: <FiLinkedin size={17} />, label: 'LinkedIn' },
-              { href: `mailto:${personalInfo.email}`, icon: <FiMail size={17} />, label: 'Email' },
-              { href: `tel:${personalInfo.phone}`, icon: <FiPhone size={17} />, label: 'Phone' },
-            ].map((s) => (
-              <motion.a
-                key={s.label}
-                href={s.href}
-                target={s.href.startsWith('http') ? '_blank' : undefined}
-                rel="noreferrer"
-                aria-label={s.label}
-                className="footer__social-btn"
-                whileHover={{ y: -2 }}
-              >
-                {s.icon}
-              </motion.a>
-            ))}
+          <div className="footer__socials" aria-label="Social links">
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Profile"
+              className="footer__social-btn"
+            >
+              <FiGithub size={17} aria-hidden="true" />
+            </a>
+            <a
+              href={personalInfo.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
+              className="footer__social-btn"
+            >
+              <FiLinkedin size={17} aria-hidden="true" />
+            </a>
+            <button
+              type="button"
+              onClick={scrollToContactForm}
+              aria-label="Go to contact form"
+              title="Contact Form"
+              className="footer__social-btn"
+            >
+              <FiMail size={17} aria-hidden="true" />
+            </button>
           </div>
         </div>
 
-        {/* Nav links */}
         <nav className="footer__nav" aria-label="Footer navigation">
           {NAV_LINKS.map((link) => (
-            <button key={link.id} className="footer__nav-link" onClick={() => scrollTo(link.id)}>
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              className="footer__nav-link"
+              onClick={(e) => scrollTo(e, link.id)}
+            >
               {link.label}
-            </button>
+            </a>
           ))}
         </nav>
 
@@ -78,11 +79,9 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__copy">
-            © {currentYear} <strong>{personalInfo.name}</strong>. Built with React & Vite.
+            © {currentYear} <strong>{personalInfo.name}</strong>. Built with React &amp; Vite.
           </p>
-          <span className="footer__made">
-            Thanjavur, Tamil Nadu, India · Periyar University MCA
-          </span>
+          <span className="footer__made">{personalInfo.location}</span>
         </div>
       </div>
     </footer>
