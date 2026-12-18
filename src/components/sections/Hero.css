@@ -246,16 +246,51 @@
     order: -1;
   }
   .hero__portrait-stage {
-    width: 310px;
+    width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 16px 0 36px;
+  }
+  .hero__container {
+    gap: 22px;
+  }
+  .hero__portrait-stage {
+    width: 268px;
+    margin-bottom: 10px;
+  }
+  .hero__badge {
+    margin-bottom: 12px;
+  }
+  .hero__role {
+    margin-bottom: 10px;
+  }
+  .hero__summary {
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+  .hero__tech-pills {
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .hero__actions {
+    gap: 10px;
+    margin-bottom: 14px;
   }
 }
 
 @media (max-width: 480px) {
   .hero {
-    padding: 20px 0 40px;
+    padding: 14px 0 32px;
   }
   .hero__portrait-stage {
-    width: 256px;
+    width: 230px;
+  }
+  .hero__name {
+    font-size: 34px;
   }
   .hero__actions {
     flex-direction: column;

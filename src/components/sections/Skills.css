@@ -7,6 +7,14 @@
   margin-bottom: 32px;
 }
 
+.filter-tab__short {
+  display: none;
+}
+
+.filter-tab__full {
+  display: inline;
+}
+
 .skills__groups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -90,9 +98,60 @@
   }
 }
 
+@media (max-width: 768px) {
+  .filter-tab__full {
+    display: none;
+  }
+  .filter-tab__short {
+    display: inline;
+  }
+  .skills__controls {
+    justify-content: flex-start;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .skills .filter-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    gap: 8px;
+    padding: 2px 2px 6px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    scrollbar-width: none;
+  }
+  .skills .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .skills .filter-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    scroll-snap-align: center;
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 13.5px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-xs);
+  }
+  .skills .filter-tab.active {
+    background: var(--button-purple);
+    color: #FFFFFF;
+    border-color: var(--button-purple);
+  }
+}
+
 @media (max-width: 480px) {
   .skill-group {
-    padding: 18px;
+    padding: 16px;
+    gap: 12px;
   }
   .skill-chip {
     padding: 8px 12px;

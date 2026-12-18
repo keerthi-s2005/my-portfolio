@@ -129,16 +129,43 @@
 }
 
 @media (max-width: 600px) {
+  .experience__timeline {
+    gap: 16px;
+  }
   .experience__line {
     left: 14px;
   }
   .experience__item {
-    padding-left: 38px;
+    padding-left: 36px;
   }
   .experience__dot {
+    top: 18px;
     left: 7px;
   }
   .experience__card {
-    padding: 20px 18px;
+    padding: 16px;
+  }
+  .experience__card-header {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .experience__role {
+    font-size: 17px;
+  }
+  .experience__contributions {
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .experience__contribution {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .experience__outcome {
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .experience__tags {
+    padding-top: 10px;
   }
 }

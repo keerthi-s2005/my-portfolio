@@ -285,7 +285,7 @@ export default function Projects() {
   const [slideDir, setSlideDir] = useState('next');
   const [selectedProject, setSelectedProject] = useState(null);
   const cinema = useRef(null);
-  const touchStartX = useRef(null);
+  const touchStartRef = useRef({ x: null, y: null });
   const lastTriggerRef = useRef(null);
   const headerRef = useReveal();
   const stageRef = useReveal(60);
@@ -305,16 +305,25 @@ export default function Projects() {
   const handleNext = () => goToIndex(activeIndex + 1, 'next');
 
   const handleTouchStart = (e) => {
-    touchStartX.current = e.changedTouches[0]?.clientX ?? null;
+    const touch = e.changedTouches[0];
+    touchStartRef.current = {
+      x: touch?.clientX ?? null,
+      y: touch?.clientY ?? null,
+    };
   };
 
   const handleTouchEnd = (e) => {
-    if (touchStartX.current === null) return;
-    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-    const delta = endX - touchStartX.current;
-    touchStartX.current = null;
-    if (Math.abs(delta) >= 44) {
-      if (delta < 0) handleNext();
+    const { x: startX, y: startY } = touchStartRef.current;
+    touchStartRef.current = { x: null, y: null };
+    if (startX === null || startY === null) return;
+    const touch = e.changedTouches[0];
+    const endX = touch?.clientX ?? startX;
+    const endY = touch?.clientY ?? startY;
+    const deltaX = endX - startX;
+    const deltaY = endY - startY;
+    // Only treat gesture as horizontal swipe when clearly horizontal, preserving vertical scroll
+    if (Math.abs(deltaX) >= 50 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
+      if (deltaX < 0) handleNext();
       else handlePrev();
     }
   };

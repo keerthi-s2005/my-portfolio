@@ -143,9 +143,30 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+  .about__grid {
+    gap: 16px;
+    margin-bottom: 16px;
+  }
   .about__narrative,
   .about__seeking {
-    padding: 22px;
+    padding: 20px 18px;
+  }
+  .about__blocks {
+    gap: 16px;
+  }
+  .about__block-text,
+  .about__seeking-text {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .about__seeking-text {
+    margin-bottom: 16px;
+  }
+  .about__pillars {
+    gap: 14px;
+  }
+  .about__pillar {
+    padding: 18px;
   }
 }

@@ -118,20 +118,35 @@
 }
 
 @media (max-width: 600px) {
+  .education__timeline {
+    gap: 16px;
+  }
   .education__spine {
     left: 16px;
   }
   .education__node {
+    top: 16px;
     width: 34px;
     height: 34px;
   }
   .education__timeline-item {
-    padding-left: 46px;
+    padding-left: 44px;
   }
   .education__entry-card {
-    padding: 18px;
+    padding: 16px;
+  }
+  .education__entry-top {
+    gap: 8px;
+    margin-bottom: 8px;
   }
   .education__entry-degree {
-    font-size: 16.5px;
+    font-size: 16px;
+  }
+  .education__entry-institution {
+    font-size: 13.5px;
+    margin-bottom: 10px;
+  }
+  .education__entry-focus {
+    padding-top: 10px;
   }
 }

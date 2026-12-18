@@ -76,6 +76,7 @@
   padding: 32px;
   box-shadow: var(--shadow-sm);
   outline: none;
+  touch-action: pan-y;
 }
 
 .projects__stage:focus-visible {
@@ -768,15 +769,34 @@
 }
 
 @media (max-width: 720px) {
+  .projects__top-bar {
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+  .projects__featured {
+    gap: 18px;
+  }
+  .projects__details-col {
+    gap: 12px;
+  }
+  .projects__actions .btn {
+    flex: 1 1 auto;
+  }
   .projects__selector {
     display: flex;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     padding-bottom: 6px;
     gap: 10px;
+    scrollbar-width: none;
+  }
+  .projects__selector::-webkit-scrollbar {
+    display: none;
   }
   .project-selector-item {
-    min-width: 225px;
+    min-width: 210px;
     flex: 0 0 auto;
     scroll-snap-align: start;
   }
@@ -793,18 +813,26 @@
 
 @media (max-width: 480px) {
   .projects__stage {
-    padding: 16px;
+    padding: 14px;
     border-radius: var(--radius-xl);
   }
   .concept-card {
-    min-height: 230px;
-    padding: 14px;
+    min-height: 0;
+    padding: 12px;
+    gap: 10px;
+  }
+  .concept-mini-node {
+    min-width: 0;
+    flex: 1 1 calc(50% - 6px);
+    padding: 7px 8px;
+    font-size: 11px;
   }
   .concept-expense__top,
   .concept-health__hero {
     grid-template-columns: 1fr;
     flex-direction: column;
     text-align: center;
+    padding: 12px 10px;
   }
   .concept-connector {
     display: none;
@@ -837,4 +865,4 @@ body:has(.film-dialog[open]){overflow:hidden}
  .film-set .projects__browser-frame,.film-dialog[open] .projects__browser-frame{animation:filmIn .58s cubic-bezier(.2,.8,.25,1) both}
 }
 @media(prefers-reduced-motion:reduce){.projects__featured{animation:none}}
-@media(max-width:600px){.film-set{padding:0 8px}.film-top button,.film-top a{font-size:12px;padding:10px 10px}.projects__stage{padding:12px}.film-top span{letter-spacing:0}.film-set .projects__browser-frame{padding:4px}.film-dialog{padding:0 9px}.concept-card{overflow-wrap:anywhere}}
+@media(max-width:600px){.film-set{padding:0 8px}.film-top{min-height:46px;padding:4px 0}.film-strip{padding:14px 0}.film-top button,.film-top a{font-size:12px;padding:9px 10px}.projects__stage{padding:12px}.film-top span{letter-spacing:0}.film-set .projects__browser-frame{padding:4px}.film-dialog{padding:0 9px}.concept-card{overflow-wrap:anywhere}}

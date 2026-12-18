@@ -50,38 +50,38 @@ export const aboutContent = {
     {
       id: 'background',
       label: 'Background & Experience',
-      text: 'I hold a B.Sc. in Computer Science and am currently pursuing my Master of Computer Applications (MCA) at Periyar University. Through internships at Tech S-Cube in Full Stack Development and Livewire in IoT prototyping, I gained hands-on experience connecting responsive interfaces, backend workflows, and hardware-triggered logic.',
+      text: 'B.Sc. Computer Science graduate currently pursuing an MCA at Periyar University, with internship experience at Tech S-Cube (Full Stack Development) and Livewire (IoT prototyping).',
     },
     {
       id: 'what-i-build',
       label: 'What I Build',
-      text: 'I develop end-to-end web applications using React.js, JavaScript, Python, Flask, MySQL, and SQLite—covering clean UI architecture, RESTful endpoints, relational schema design, and machine learning integration.',
+      text: 'End-to-end web applications with React.js, Python, Flask, MySQL, and SQLite—combining responsive UI, REST APIs, relational databases, and machine learning workflows.',
     },
     {
       id: 'goals',
       label: 'Interests & Learning Goals',
-      text: 'My technical interests sit at the intersection of full-stack web engineering, data analytics with Pandas and Tableau, and AI-powered applications. I am currently deepening my skills in scalable backend API design, machine learning workflows with Scikit-learn, and frontend performance optimization.',
+      text: 'Focused on full-stack web engineering, data analytics with Pandas and Tableau, and practical AI integration with Scikit-learn.',
     },
   ],
   seeking: {
     label: 'Opportunities I Am Seeking',
-    text: 'Full-Stack Developer, Python Developer, and Data Analytics internships or entry-level engineering roles where I can contribute to real products and grow alongside experienced teams.',
+    text: 'Full-Stack Developer, Python Developer, and Data Analytics internships or entry-level engineering roles.',
   },
   pillars: [
     {
       iconKey: 'code',
       title: 'Full-Stack Web Engineering',
-      desc: 'Designing accessible React.js and HTML/CSS interfaces backed by modular Flask APIs and structured MySQL or SQLite databases.',
+      desc: 'Accessible React.js interfaces connected to modular Flask APIs and structured SQL databases.',
     },
     {
       iconKey: 'analytics',
       title: 'Python & Data Analytics',
-      desc: 'Cleaning, analyzing, and visualizing structured datasets using Python, Pandas, NumPy, Excel, and Tableau.',
+      desc: 'Cleaning, analyzing, and visualizing datasets with Python, Pandas, NumPy, Excel, and Tableau.',
     },
     {
       iconKey: 'ai',
       title: 'Applied AI & ML Solutions',
-      desc: 'Integrating practical machine learning models such as Random Forest Regression into web applications alongside guided wellness tools.',
+      desc: 'Integrating Scikit-learn regression and classification models into real-world web workflows.',
     },
   ],
 };
@@ -90,6 +90,7 @@ export const skillCategories = [
   {
     id: 'cat-programming',
     title: 'Programming Languages',
+    shortTitle: 'Programming',
     categoryKey: 'programming',
     skills: [
       { name: 'Python', iconKey: 'python' },
@@ -99,6 +100,7 @@ export const skillCategories = [
   {
     id: 'cat-frontend',
     title: 'Frontend Development',
+    shortTitle: 'Frontend',
     categoryKey: 'frontend',
     skills: [
       { name: 'React.js', iconKey: 'react' },
@@ -109,6 +111,7 @@ export const skillCategories = [
   {
     id: 'cat-backend',
     title: 'Backend Development',
+    shortTitle: 'Backend',
     categoryKey: 'backend',
     skills: [
       { name: 'Flask', iconKey: 'flask' },
@@ -118,6 +121,7 @@ export const skillCategories = [
   {
     id: 'cat-database',
     title: 'Database Management',
+    shortTitle: 'Database',
     categoryKey: 'database',
     skills: [
       { name: 'MySQL', iconKey: 'mysql' },
@@ -128,6 +132,7 @@ export const skillCategories = [
   {
     id: 'cat-analytics',
     title: 'Data Analytics',
+    shortTitle: 'Analytics',
     categoryKey: 'analytics',
     skills: [
       { name: 'Pandas', iconKey: 'pandas' },
@@ -139,6 +144,7 @@ export const skillCategories = [
   {
     id: 'cat-tools',
     title: 'Developer Tools',
+    shortTitle: 'Tools',
     categoryKey: 'tools',
     skills: [
       { name: 'Git', iconKey: 'git' },
@@ -149,6 +155,7 @@ export const skillCategories = [
   {
     id: 'cat-ai',
     title: 'AI & Machine Learning',
+    shortTitle: 'AI & ML',
     categoryKey: 'ai',
     skills: [{ name: 'Scikit-learn', iconKey: 'scikit' }],
   },
