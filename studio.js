@@ -30,19 +30,21 @@ function animate(el,from={opacity:0,transform:'translateY(12px)'},ms=420){
 function setMotion(value){
  paused=value;document.body.classList.toggle('paused',paused)
  document.documentElement.style.scrollBehavior=paused?'auto':'smooth'
- const mt=$('motionToggle');if(mt){mt.textContent=paused?'Enable motion':'Pause motion';press(mt,paused)}
 }
-setMotion(paused);if($('motionToggle'))$('motionToggle').onclick=()=>setMotion(!paused);reduce.onchange=()=>setMotion(reduce.matches)
+setMotion(paused);reduce.onchange=()=>{setMotion(reduce.matches);if(!paused)wakeMotion()}
 function menu(open){$('menu').setAttribute('aria-expanded',open);$('navigation').classList.toggle('open',open)}
 $('menu').onclick=()=>menu(!$('navigation').classList.contains('open'))
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)})
+const sections=all('main#portfolio>section'),navLinks=all('nav a,.talk')
+let scrollTick=false
 function watch(){
+ scrollTick=false
  if($('portfolio').hidden)return
- let id='home';for(let el of all('main#portfolio>section'))if(el.getBoundingClientRect().top<=innerHeight*.34)id=el.id
+ let id='home';for(let el of sections)if(el.getBoundingClientRect().top<=innerHeight*.34)id=el.id
  if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)id='contact'
- for(let a of all('nav a,.talk')){if(a.hash==='#'+id){a.classList.add('here');a.setAttribute('aria-current','location')}else{a.classList.remove('here');a.removeAttribute('aria-current')}}
+ for(let a of navLinks){if(a.hash==='#'+id){a.classList.add('here');a.setAttribute('aria-current','location')}else{a.classList.remove('here');a.removeAttribute('aria-current')}}
 }
-addEventListener('scroll',watch,{passive:true});watch()
+addEventListener('scroll',()=>{if(!scrollTick){scrollTick=true;requestAnimationFrame(watch)}},{passive:true});watch()
 function toast(msg){clearTimeout(toastId);$('status').textContent=msg;$('status').classList.add('show');toastId=setTimeout(()=>$('status').classList.remove('show'),2500)}
 for(const btn of all('.mail'))btn.onclick=async()=>{
  try{await navigator.clipboard.writeText('keerthigasris2805@gmail.com');toast('Email address copied')}
@@ -50,13 +52,13 @@ for(const btn of all('.mail'))btn.onclick=async()=>{
 }
 const brands=['<circle cx="12" cy="12" r="1.8" fill="currentColor"/>'+[0,60,120].map(a=>'<ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate('+a+' 12 12)"/>').join(''),'<path d="M12 1 22 6.5V17.5L12 23 2 17.5V6.5Z"/><text x="5.6" y="15.3" font-size="9" font-family="monospace" fill="currentColor" stroke="none">JS</text>', '<path stroke="none" fill="currentColor" d="M6 6V3Q6 .4 12 .4T18 3V10Q18 11.6 15.6 11.6H9Q5 11.6 5 16.5H3Q.5 16.5.5 12T3 7H12V6ZM9 2.4a1.1 1.1 0 1 0 .01 0M18 18V21Q18 23.6 12 23.6T6 21V14Q6 12.4 8.5 12.4H15Q19 12.4 19 7.5H21Q23.5 7.5 23.5 12T21 17H12V18ZM15 19.4a1.1 1.1 0 1 0 .01 0" fill-rule="evenodd"/>',icons.data]
 all('[data-brand]').forEach(el=>el.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">'+brands[el.dataset.brand]+'</svg>'))
-let viewing=new Set()
+let viewing=new Set(),rafId=0
 const canvases=all('.ribbon')
-const observe=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)viewing.add(e.target);else viewing.delete(e.target)}})
+const observe=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){viewing.add(e.target);wakeMotion()}else viewing.delete(e.target)}})
 canvases.forEach(el=>observe.observe(el))
 function ribbon(canvas,moment){
  const alt=canvas===canvases[1],ctx=canvas.getContext('2d')
- const ratio=Math.min(devicePixelRatio,1.6),w=canvas.offsetWidth,h=canvas.offsetHeight
+ const ratio=Math.min(devicePixelRatio,1.25),w=canvas.offsetWidth,h=canvas.offsetHeight
  if(!w||!h)return
  if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)}
  ctx.setTransform(canvas.width/1500,0,0,canvas.height/880,0,0);ctx.clearRect(0,0,1500,880)
@@ -76,7 +78,7 @@ function ribbon(canvas,moment){
  ctx.moveTo(-5,99+d*1.1+s*40);ctx.bezierCurveTo(250,487+d,346,484-d,588,585+d*.16+c*42);ctx.bezierCurveTo(905,722+d*1.6,889,851-d,1180,766+s*50);ctx.quadraticCurveTo(1425,685+d*1.45,1530,791-d*.9)
  }
  ctx.lineWidth=k===0?2.7:1.05;ctx.globalAlpha=k===0?.98:.42-.012*Math.abs(k);ctx.stroke()
- if(k%5===0){ctx.lineWidth=15;ctx.globalAlpha=.042;ctx.stroke();ctx.lineWidth=62;ctx.globalAlpha=.011;ctx.stroke()}
+ if(k%5===0){ctx.lineWidth=10;ctx.globalAlpha=.04;ctx.stroke();ctx.lineWidth=22;ctx.globalAlpha=.018;ctx.stroke()}
  }
  ctx.fillStyle=activePalette.spark
  for(let i=0;i<58;i++){
@@ -84,29 +86,36 @@ function ribbon(canvas,moment){
  ctx.fillRect((i*457.4)%1500,(i*95.8+moment*11+100*Math.sin(i)+900)%880,1+i%2,1+i%2)
  }
 }
-let tick=0,last=0,timed=0,swing=-8,vel=0,drag=null,didDrag=false
+let tick=0,last=0,swing=-8,vel=0,drag=null,didDrag=false
 const badge=$('badge'),cord=document.querySelector('.cord')
+function wakeMotion(){if(!rafId&&!paused&&!document.hidden){last=0;rafId=requestAnimationFrame(motionFrame)}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(rafId);rafId=0}else wakeMotion()})
 function motionFrame(now){
- requestAnimationFrame(motionFrame)
- if(now-last<29||document.hidden)return
+ rafId=0
+ if(paused||document.hidden)return
+ const dt=last?Math.min((now-last)/1000,.05):.016
  last=now
- if(!paused){tick+=.018;for(let el of viewing)ribbon(el,tick)}
- if(!drag&&!paused&&(viewing.has(canvases[1])||Math.abs(vel)>.02||Math.abs(swing+5)>1.8)){
-  vel+=(-5+Math.cos(tick*1.9)*1.7-swing)*.045;vel*=.90;swing+=vel
+ const step=dt*60
+ tick+=dt*.62
+ for(let el of viewing)ribbon(el,tick)
+ const cardActive=viewing.has(canvases[1])||Math.abs(vel)>.02||Math.abs(swing+5)>1.8
+ if(!drag&&cardActive){
+  vel+=(-5+Math.cos(tick*1.9)*1.7-swing)*.042*step;vel*=Math.pow(.90,step);swing+=vel*step
   cord.style.setProperty('--swing',swing+'deg')
  }
+ if(viewing.size||cardActive)rafId=requestAnimationFrame(motionFrame)
 }
-canvases.forEach(c=>ribbon(c,0));requestAnimationFrame(motionFrame)
+canvases.forEach(c=>ribbon(c,0));wakeMotion()
 badge.onpointerdown=e=>{if(e.button)return;didDrag=false;drag={x:e.clientX,a:swing};badge.setPointerCapture(e.pointerId)}
 badge.onpointermove=e=>{if(!drag)return;const diff=e.clientX-drag.x;if(Math.abs(diff)>4)didDrag=true
- let v=Math.max(-36,Math.min(36,drag.a-diff*.23));vel=Math.max(-4,Math.min(4,v-swing));swing=v}
-badge.onpointerup=badge.onpointercancel=()=>{drag=null;if(paused)swing=0}
+ let v=Math.max(-36,Math.min(36,drag.a-diff*.23));vel=Math.max(-4,Math.min(4,v-swing));swing=v;cord.style.setProperty('--swing',swing+'deg')}
+badge.onpointerup=badge.onpointercancel=()=>{drag=null;if(paused)swing=0;else wakeMotion()}
 badge.onclick=e=>{if(!didDrag||!e.detail){
  const shown=badge.getAttribute('aria-pressed')!=='true'
  press(badge,shown)
  badge.setAttribute('aria-label',shown?'Keerthiga Sri S, Master of Computer Applications, Periyar University, Salem. Tap to see portrait.':'Swing Keerthiga Sri S’s ID. Drag or use arrow keys. Tap to flip.')
  }didDrag=false}
-badge.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(!paused)vel=e.key==='ArrowLeft'?3.8:-3.8}}
+badge.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(!paused){vel=e.key==='ArrowLeft'?3.8:-3.8;wakeMotion()}}}
 function toggleProfile(open){
  $('profile').hidden=!open;$('read').setAttribute('aria-expanded',open)
  $('read').innerHTML=(open?'Hide full profile':'Read full profile')+' <span class="dot">'+(open?'−':'＋')+'</span>'
@@ -271,13 +280,13 @@ const steps=[
 ['Jun 2026','Tech S-Cube','Full Stack Development Intern','Tech S-Cube','Developed responsive interfaces and integrated Flask services for a QR-based attendance management system.',0],
 ['2025–2027','MCA','Master of Computer Applications','Periyar University, Salem','Pursuing · Computer Science']]
 const models=['Cinematic Roadmap','Time Machine','Split Timeline','Filmstrip','Digital Passport','Visa Stamps','Star Atlas']
-let styleId=Number(new URL(location.href).searchParams.get('j'))||7,atJ=5,autoJ
+let styleId=Number(new URL(location.href).searchParams.get('j'))||7,atJ=5
 if(!models[styleId-1])styleId=7
 if(![1,5,6,7].includes(styleId))styleId=7
 const fmt=n=>String(n).padStart(2,'0'),sceneJ=$('scenery')
 $('models').innerHTML=models.map((s,i)=>'<button><small>J'+fmt(i+1)+'</small>'+s+'</button>').join('')
 all('#models button').forEach((b,k)=>b.onclick=()=>{
- styleId=k+1;const url=new URL(location.href);url.searchParams.set('j',styleId);url.hash='journey';history.replaceState(null,'',url);stopJ();paintJourney();$('journey').scrollIntoView({behavior:'instant'})
+ styleId=k+1;const url=new URL(location.href);url.searchParams.set('j',styleId);url.hash='journey';history.replaceState(null,'',url);paintJourney();$('journey').scrollIntoView({behavior:'instant'})
 })
 function paintJourney(){
  const [d,label,title,place,desc,c]=steps[atJ],kind=c==null?'Education':'Internship'
@@ -310,7 +319,7 @@ function paintJourney(){
  if(styleId===1){b.style.left=pts[i][0]/10.2+'%';b.style.top=y[i]/2.34+'%'}
  if(styleId===4)b.style.setProperty('--photo','url('+(steps[i][5]!=null?assets.cert[steps[i][5]]:'stage.webp')+')')
  })
- if($('proof'))$('proof').onclick=()=>{stopJ();openPage('cert',c)}
+ if($('proof'))$('proof').onclick=()=>openPage('cert',c)
  const active=sceneJ.querySelector('[aria-pressed=true]'),strip=sceneJ.querySelector('.reel,.roadScroll,.ticker')
  if(strip)strip.scrollLeft=active.offsetLeft+(styleId===1?0:active.offsetWidth/2)-strip.clientWidth/2
  $('counter').textContent=fmt(atJ+1)+' / 07'
@@ -319,12 +328,9 @@ function paintJourney(){
  panel.animate([{opacity:.25,transform:['','translateY(12px)','scale(.87)','translateX(16px)','translateY(-12px)','perspective(900px) rotateY(-76deg)','rotateY(-18deg)','translateY(14px)'][styleId]},{opacity:1,transform:'none'}],{duration:490,easing:'ease-out'})
  }
 }
-function stopJ(){clearInterval(autoJ);autoJ=null;$('replay').textContent='▷  Play journey'}
-function goJ(k,play=false){if(!play)stopJ();atJ=(k+7)%7;paintJourney()}
+function goJ(k){atJ=(k+7)%7;paintJourney()}
 $('backJ').onclick=()=>goJ(atJ-1);$('nextJ').onclick=()=>goJ(atJ+1)
-$('replay').onclick=()=>{if(autoJ)return stopJ();goJ(0);$('replay').textContent='Ⅱ  Pause';autoJ=setInterval(()=>{if(atJ===6||mode||document.hidden)return stopJ();goJ(atJ+1,true)},3700)}
 $('journey').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();goJ(atJ+(e.key==='ArrowRight'?1:-1));sceneJ.querySelector('[aria-pressed=true]').focus({preventScroll:true})}}
-new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stopJ()}).observe($('journey'))
 paintJourney()
 const studies=[
 ['AI-Driven Dynamic Pricing System','Featured · Individual project · MCA','An intelligent commerce platform that predicts product prices using machine learning, with interactive booking, price history and administrative analytics.','Python · Flask · SQLite · Scikit-learn · Chart.js','A single price gives shoppers little context. How does today’s price compare with the past week?','I connected a Random Forest regressor to Flask and built the storefront, seat map and admin dashboard.','A prediction is easier to interpret when a shopper can see the trend beside it.'],
@@ -345,7 +351,7 @@ function cert(k){
  k=(k+5)%5;if(k===certIndex)return
  certIndex=k;updateRail();all('#issuers button').forEach((b,i)=>press(b,i===k))
  $('scan').src=assets.cert[k];$('scan').alt=issuers[k]+' • '+names[k]
- animate($('scan'),{opacity:.3,transform:'perspective(1250px) rotateY(-13deg) translateX(-12px)'})
+ animate($('scan'),{opacity:.4,transform:'translateY(8px)'},260)
 }
 all('#issuers button').forEach((b,i)=>{
  b.onpointerenter=e=>{if(e.pointerType==='mouse'&&$('credentials').dataset.layout!=='archive')cert(i)}

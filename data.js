@@ -1,6 +1,6 @@
 
 
-const assets={"images": [["asset189538.webp", "asset298701.webp", "asset358908.webp", "asset409163.webp", "asset458990.webp"], ["asset539467.webp", "asset641230.webp", "asset711961.webp", "asset800312.webp", "asset886203.webp"], ["asset974056.webp", "asset1048691.webp", "asset1085278.webp", "asset1169409.webp"], ["asset1242482.webp", "asset1503093.webp", "asset1578732.webp", "asset1843611.webp"]], "cert": ["asset2038177-corrected.webp", "asset2516736.jpeg", "asset3089775.jpeg", "asset3419694.jpeg", "asset3852917.jpeg"],  "resume": "asset4161843.pdf"};
+const assets={"images": [["asset189538.webp", "asset298701.webp", "asset358908.webp", "asset409163.webp", "asset458990.webp"], ["asset539467.webp", "asset641230.webp", "asset711961.webp", "asset800312.webp", "asset886203.webp"], ["asset974056.webp", "asset1048691.webp", "asset1085278.webp", "asset1169409.webp"], ["asset1242482.webp", "asset1503093.webp", "asset1578732.webp", "asset1843611.webp"]], "cert": ["asset2038177-v2.webp", "asset2516736.jpeg", "asset3089775.jpeg", "asset3419694.jpeg", "asset3852917.jpeg"],  "resume": "asset4161843.pdf"};
 
 assets.page="asset4215553.png";
 const $=id=>document.getElementById(id),P=[

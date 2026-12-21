@@ -1,6 +1,7 @@
 #journey{padding:clamp(32px,5vw,65px) 0 30px;background:radial-gradient(ellipse at 70% 42%,#3b113740,transparent 55%),radial-gradient(ellipse at 16% 49%,#55169536,transparent 51%),#0b070f;border-top:1px solid #ffffff18;overflow:clip}
 #journey .shell{max-width:1210px}
 #models,.ticker,#jFoot{display:flex;gap:12px;justify-content:space-between;align-items:center;position:relative}
+#jFoot{justify-content:flex-end}
 #models{border-bottom:1px solid var(--line);margin:25px 0 10px}
 #models button,.ticker button{color:#ccbfda;font-weight:500;padding:12px 4px 17px;gap:10px;white-space:nowrap;border-bottom:2px solid transparent}
 #models button[aria-pressed=true],.ticker button[aria-pressed=true]{color:white;border-color:#ff86ac}
